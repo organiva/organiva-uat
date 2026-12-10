@@ -2590,6 +2590,90 @@ html.menu-lock, html.menu-lock body { overflow: hidden; }
 .ph-amla { background-image: url(images/amla-powder.jpg); background-size: cover; background-position: 50% 50%; }
 .ph-abc { background-image: url(images/abc-powder.jpg); background-size: cover; background-position: 50% 50%; }
 
+/* ---------- Know your product: sliding cards ---------- */
+.kn { margin: clamp(40px, 6vw, 72px) 0 0; }
+.kn:empty { display: none; }
+.kn-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 24px; margin-bottom: 18px; }
+.kn-head h2 { margin: 0; font: 600 clamp(30px, 3.4vw, 44px)/1.05 'Cormorant Garamond', Georgia, serif; color: #173D2C; }
+.kn-tabs { display: flex; gap: 6px; padding: 5px; border-radius: 999px; background: #EEF1EA; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+.kn-tabs::-webkit-scrollbar { display: none; }
+.kn-tab { flex: 0 0 auto; min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; color: #4A5A50; font: 600 14px 'DM Sans', system-ui, sans-serif; cursor: pointer; white-space: nowrap; transition: background .2s, color .2s; }
+.kn-tab.on { background: #173D2C; color: #FAF9F4; }
+.kn-tab:focus-visible { outline: 3px solid #8DB580; outline-offset: 2px; }
+.kn-wrap { position: relative; }
+.kn-track { display: flex; align-items: flex-start; overflow-x: auto; overflow-y: hidden; transition: height .3s ease; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; border-radius: 28px; outline: none; }
+.kn-track::-webkit-scrollbar { display: none; }
+.kn-slide { flex: 0 0 100%; scroll-snap-align: start; box-sizing: border-box; padding: clamp(24px, 4vw, 48px); background: linear-gradient(135deg, #FAF6EA 0%, #F1ECDD 100%); border: 1px solid #E6DFCB; border-radius: 28px; }
+.kn-slide + .kn-slide { margin-left: 0; }
+.kn-kick { margin: 0 0 6px; font: 700 12.5px 'DM Sans', system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #B98A56; }
+.kn-h { margin: 0 0 20px; font: 600 clamp(26px, 2.6vw, 36px)/1.1 'Cormorant Garamond', Georgia, serif; color: #173D2C; }
+.kn-two { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.kn-rev { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
+.kn-vis { position: relative; aspect-ratio: 1 / 1; border-radius: 50%; overflow: hidden; background: #E9E0C9; box-shadow: 0 30px 60px -36px rgba(23,61,44,.5); }
+.kn-ph { position: absolute; inset: 0; width: 100%; height: 100%; background-size: cover; background-position: center; }
+.kn-badge { position: absolute; left: 50%; bottom: 8%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; background: rgba(250,249,244,.95); color: #173D2C; font: 700 12.5px 'DM Sans', system-ui, sans-serif; white-space: nowrap; box-shadow: 0 6px 16px rgba(23,61,44,.15); }
+.kn-badge .kn-ic { width: 15px; height: 15px; }
+.kn-vis2 { border-radius: 28px; aspect-ratio: 4 / 3; background: radial-gradient(circle at 50% 60%, #FFFFFF 0%, #EFE7D3 70%); display: flex; align-items: center; justify-content: center; }
+.kn-bowl { width: 86%; height: auto; filter: drop-shadow(0 18px 24px rgba(60,40,20,.22)); }
+.kn-ic { width: 22px; height: 22px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.kn-grid, .kn-uses, .kn-adv { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.kn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.kn-uses { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.kn-adv { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.kn-grid li, .kn-uses li, .kn-adv li { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 18px; background: rgba(255,255,255,.78); box-shadow: 0 0 0 1px rgba(23,61,44,.06); }
+.kn-grid li .kn-ic, .kn-uses li .kn-ic, .kn-adv li .kn-ic { width: 38px; height: 38px; padding: 8px; box-sizing: border-box; border-radius: 12px; background: #E7EFE1; color: #2F6B47; }
+.kn-uses li { flex-direction: column; gap: 10px; padding: 18px; }
+.kn-uses li .kn-ic { width: 48px; height: 48px; padding: 11px; border-radius: 50%; background: #F6E9D5; color: #8A5A22; }
+.kn-grid strong, .kn-uses strong, .kn-adv strong { display: block; font: 700 15px/1.3 'DM Sans', system-ui, sans-serif; color: #173D2C; }
+.kn-grid span, .kn-uses span, .kn-adv span { display: block; margin-top: 3px; font: 400 13.5px/1.45 'DM Sans', system-ui, sans-serif; color: #5C6156; }
+.kn-steps { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; counter-reset: s; }
+.kn-steps li { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 22px 14px 18px; border-radius: 20px; background: rgba(255,255,255,.8); box-shadow: 0 0 0 1px rgba(23,61,44,.06); }
+.kn-steps li:not(:last-child)::after { content: ''; position: absolute; top: 50px; right: -12px; width: 10px; height: 10px; border-top: 2px solid #B98A56; border-right: 2px solid #B98A56; transform: rotate(45deg); z-index: 1; }
+.kn-steps .kn-ic { width: 56px; height: 56px; padding: 13px; box-sizing: border-box; border-radius: 50%; background: #173D2C; color: #FAF9F4; }
+.kn-sn { position: absolute; top: 10px; left: 12px; font: 600 20px/1 'Cormorant Garamond', Georgia, serif; color: #B98A56; }
+.kn-st strong { display: block; font: 700 15px/1.25 'DM Sans', system-ui, sans-serif; color: #173D2C; }
+.kn-st span { display: block; margin-top: 3px; font: 400 13px/1.4 'DM Sans', system-ui, sans-serif; color: #5C6156; }
+.kn-fssai { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; max-width: 820px; margin: 0 auto; min-height: 320px; }
+.kn-seal { width: clamp(130px, 16vw, 190px); color: #2F6B47; }
+.kn-seal svg { width: 100%; height: auto; display: block; }
+.kn-fp { margin: 0 0 16px; font: 400 16px/1.55 'DM Sans', system-ui, sans-serif; color: #474C42; }
+.kn-no { display: inline-flex; flex-direction: column; gap: 4px; padding: 14px 20px; border-radius: 16px; background: #FFFFFF; box-shadow: 0 0 0 1.5px #173D2C; }
+.kn-no span { font: 700 12px 'DM Sans', system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #557A46; }
+.kn-no strong { font: 700 clamp(22px, 2.6vw, 30px)/1.1 'DM Sans', system-ui, sans-serif; letter-spacing: .04em; color: #173D2C; font-variant-numeric: tabular-nums; }
+.kn-fs { margin: 10px 0 16px; font: 600 13.5px 'DM Sans', system-ui, sans-serif; color: #5C6156; }
+.kn-fa { display: flex; flex-wrap: wrap; gap: 10px; }
+.kn-copy, .kn-verify { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; font: 700 14.5px 'DM Sans', system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+.kn-copy { border: 0; background: #173D2C; color: #FAF9F4; }
+.kn-verify { color: #173D2C; box-shadow: inset 0 0 0 1.5px #173D2C; }
+.kn-arr { position: absolute; top: 50%; margin-top: -24px; z-index: 2; width: 48px; height: 48px; border: 0; border-radius: 50%; background: #FFFFFF; box-shadow: 0 10px 24px -8px rgba(23,61,44,.35); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: opacity .2s; }
+.kn-arr svg { width: 22px; height: 22px; fill: none; stroke: #173D2C; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.kn-prev { left: -20px; } .kn-next { right: -20px; }
+.kn-arr[disabled] { opacity: 0; pointer-events: none; }
+.kn-dots { display: flex; justify-content: center; gap: 6px; margin-top: 14px; }
+.kn-dots i { width: 7px; height: 7px; border-radius: 4px; background: #CFC7B0; transition: width .25s, background .25s; }
+.kn-dots i.on { width: 22px; background: #173D2C; }
+.ft-fssai { color: #C9CDBC; letter-spacing: .02em; }
+@media (max-width: 900px) {
+  .kn-two, .kn-rev { grid-template-columns: 1fr; }
+  .kn-vis { width: min(260px, 70%); margin: 0 auto; }
+  .kn-rev .kn-vis2 { order: -1; width: 100%; }
+  .kn-arr { display: none; }
+  .kn-slide { min-height: 0; border-radius: 22px; }
+}
+@media (max-width: 560px) {
+  .kn-grid, .kn-adv { grid-template-columns: 1fr; }
+  .kn-uses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kn-uses li { padding: 14px; }
+  .kn-steps { grid-template-columns: 1fr; }
+  .kn-steps li { flex-direction: row; text-align: left; align-items: center; padding: 14px 14px 14px 18px; }
+  .kn-steps li:not(:last-child)::after { top: auto; bottom: -9px; right: auto; left: 44px; transform: rotate(135deg); }
+  .kn-steps .kn-ic { width: 46px; height: 46px; padding: 11px; }
+  .kn-sn { position: static; min-width: 18px; }
+  .kn-fssai { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+  .kn-fa { justify-content: center; }
+  .kn-head h2 { font-size: 30px; }
+}
+
 /* ---------- checkout payment choice ---------- */
 .paych { border: 0; margin: 0 0 4px; padding: 0; display: grid; gap: 10px; }
 .paych legend { padding: 0; margin-bottom: 8px; font: 700 15px 'DM Sans', system-ui, sans-serif; color: #173D2C; }
@@ -3132,6 +3216,90 @@ section, footer { scroll-margin-top: 84px; }
 [data-if^="p"] > section:not(.reveal), [data-if^="p"] > div:not(.reveal), [data-if^="p"] > article:not(.reveal) { animation: pageIn .5s cubic-bezier(.2,.8,.3,1) backwards; }
 @media (prefers-reduced-motion: reduce) { [data-if^="p"] > * { animation: none !important; } }
 /* compact footer on inner pages */
+
+/* ---------- Know your product: sliding cards ---------- */
+.kn { margin: clamp(40px, 6vw, 72px) 0 0; }
+.kn:empty { display: none; }
+.kn-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 24px; margin-bottom: 18px; }
+.kn-head h2 { margin: 0; font: 600 clamp(30px, 3.4vw, 44px)/1.05 'Cormorant Garamond', Georgia, serif; color: #173D2C; }
+.kn-tabs { display: flex; gap: 6px; padding: 5px; border-radius: 999px; background: #EEF1EA; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+.kn-tabs::-webkit-scrollbar { display: none; }
+.kn-tab { flex: 0 0 auto; min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; color: #4A5A50; font: 600 14px 'DM Sans', system-ui, sans-serif; cursor: pointer; white-space: nowrap; transition: background .2s, color .2s; }
+.kn-tab.on { background: #173D2C; color: #FAF9F4; }
+.kn-tab:focus-visible { outline: 3px solid #8DB580; outline-offset: 2px; }
+.kn-wrap { position: relative; }
+.kn-track { display: flex; align-items: flex-start; overflow-x: auto; overflow-y: hidden; transition: height .3s ease; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; border-radius: 28px; outline: none; }
+.kn-track::-webkit-scrollbar { display: none; }
+.kn-slide { flex: 0 0 100%; scroll-snap-align: start; box-sizing: border-box; padding: clamp(24px, 4vw, 48px); background: linear-gradient(135deg, #FAF6EA 0%, #F1ECDD 100%); border: 1px solid #E6DFCB; border-radius: 28px; }
+.kn-slide + .kn-slide { margin-left: 0; }
+.kn-kick { margin: 0 0 6px; font: 700 12.5px 'DM Sans', system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #B98A56; }
+.kn-h { margin: 0 0 20px; font: 600 clamp(26px, 2.6vw, 36px)/1.1 'Cormorant Garamond', Georgia, serif; color: #173D2C; }
+.kn-two { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.kn-rev { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
+.kn-vis { position: relative; aspect-ratio: 1 / 1; border-radius: 50%; overflow: hidden; background: #E9E0C9; box-shadow: 0 30px 60px -36px rgba(23,61,44,.5); }
+.kn-ph { position: absolute; inset: 0; width: 100%; height: 100%; background-size: cover; background-position: center; }
+.kn-badge { position: absolute; left: 50%; bottom: 8%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; background: rgba(250,249,244,.95); color: #173D2C; font: 700 12.5px 'DM Sans', system-ui, sans-serif; white-space: nowrap; box-shadow: 0 6px 16px rgba(23,61,44,.15); }
+.kn-badge .kn-ic { width: 15px; height: 15px; }
+.kn-vis2 { border-radius: 28px; aspect-ratio: 4 / 3; background: radial-gradient(circle at 50% 60%, #FFFFFF 0%, #EFE7D3 70%); display: flex; align-items: center; justify-content: center; }
+.kn-bowl { width: 86%; height: auto; filter: drop-shadow(0 18px 24px rgba(60,40,20,.22)); }
+.kn-ic { width: 22px; height: 22px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.kn-grid, .kn-uses, .kn-adv { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.kn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.kn-uses { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.kn-adv { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.kn-grid li, .kn-uses li, .kn-adv li { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 18px; background: rgba(255,255,255,.78); box-shadow: 0 0 0 1px rgba(23,61,44,.06); }
+.kn-grid li .kn-ic, .kn-uses li .kn-ic, .kn-adv li .kn-ic { width: 38px; height: 38px; padding: 8px; box-sizing: border-box; border-radius: 12px; background: #E7EFE1; color: #2F6B47; }
+.kn-uses li { flex-direction: column; gap: 10px; padding: 18px; }
+.kn-uses li .kn-ic { width: 48px; height: 48px; padding: 11px; border-radius: 50%; background: #F6E9D5; color: #8A5A22; }
+.kn-grid strong, .kn-uses strong, .kn-adv strong { display: block; font: 700 15px/1.3 'DM Sans', system-ui, sans-serif; color: #173D2C; }
+.kn-grid span, .kn-uses span, .kn-adv span { display: block; margin-top: 3px; font: 400 13.5px/1.45 'DM Sans', system-ui, sans-serif; color: #5C6156; }
+.kn-steps { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; counter-reset: s; }
+.kn-steps li { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 22px 14px 18px; border-radius: 20px; background: rgba(255,255,255,.8); box-shadow: 0 0 0 1px rgba(23,61,44,.06); }
+.kn-steps li:not(:last-child)::after { content: ''; position: absolute; top: 50px; right: -12px; width: 10px; height: 10px; border-top: 2px solid #B98A56; border-right: 2px solid #B98A56; transform: rotate(45deg); z-index: 1; }
+.kn-steps .kn-ic { width: 56px; height: 56px; padding: 13px; box-sizing: border-box; border-radius: 50%; background: #173D2C; color: #FAF9F4; }
+.kn-sn { position: absolute; top: 10px; left: 12px; font: 600 20px/1 'Cormorant Garamond', Georgia, serif; color: #B98A56; }
+.kn-st strong { display: block; font: 700 15px/1.25 'DM Sans', system-ui, sans-serif; color: #173D2C; }
+.kn-st span { display: block; margin-top: 3px; font: 400 13px/1.4 'DM Sans', system-ui, sans-serif; color: #5C6156; }
+.kn-fssai { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; max-width: 820px; margin: 0 auto; min-height: 320px; }
+.kn-seal { width: clamp(130px, 16vw, 190px); color: #2F6B47; }
+.kn-seal svg { width: 100%; height: auto; display: block; }
+.kn-fp { margin: 0 0 16px; font: 400 16px/1.55 'DM Sans', system-ui, sans-serif; color: #474C42; }
+.kn-no { display: inline-flex; flex-direction: column; gap: 4px; padding: 14px 20px; border-radius: 16px; background: #FFFFFF; box-shadow: 0 0 0 1.5px #173D2C; }
+.kn-no span { font: 700 12px 'DM Sans', system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #557A46; }
+.kn-no strong { font: 700 clamp(22px, 2.6vw, 30px)/1.1 'DM Sans', system-ui, sans-serif; letter-spacing: .04em; color: #173D2C; font-variant-numeric: tabular-nums; }
+.kn-fs { margin: 10px 0 16px; font: 600 13.5px 'DM Sans', system-ui, sans-serif; color: #5C6156; }
+.kn-fa { display: flex; flex-wrap: wrap; gap: 10px; }
+.kn-copy, .kn-verify { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; font: 700 14.5px 'DM Sans', system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+.kn-copy { border: 0; background: #173D2C; color: #FAF9F4; }
+.kn-verify { color: #173D2C; box-shadow: inset 0 0 0 1.5px #173D2C; }
+.kn-arr { position: absolute; top: 50%; margin-top: -24px; z-index: 2; width: 48px; height: 48px; border: 0; border-radius: 50%; background: #FFFFFF; box-shadow: 0 10px 24px -8px rgba(23,61,44,.35); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: opacity .2s; }
+.kn-arr svg { width: 22px; height: 22px; fill: none; stroke: #173D2C; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.kn-prev { left: -20px; } .kn-next { right: -20px; }
+.kn-arr[disabled] { opacity: 0; pointer-events: none; }
+.kn-dots { display: flex; justify-content: center; gap: 6px; margin-top: 14px; }
+.kn-dots i { width: 7px; height: 7px; border-radius: 4px; background: #CFC7B0; transition: width .25s, background .25s; }
+.kn-dots i.on { width: 22px; background: #173D2C; }
+.ft-fssai { color: #C9CDBC; letter-spacing: .02em; }
+@media (max-width: 900px) {
+  .kn-two, .kn-rev { grid-template-columns: 1fr; }
+  .kn-vis { width: min(260px, 70%); margin: 0 auto; }
+  .kn-rev .kn-vis2 { order: -1; width: 100%; }
+  .kn-arr { display: none; }
+  .kn-slide { min-height: 0; border-radius: 22px; }
+}
+@media (max-width: 560px) {
+  .kn-grid, .kn-adv { grid-template-columns: 1fr; }
+  .kn-uses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kn-uses li { padding: 14px; }
+  .kn-steps { grid-template-columns: 1fr; }
+  .kn-steps li { flex-direction: row; text-align: left; align-items: center; padding: 14px 14px 14px 18px; }
+  .kn-steps li:not(:last-child)::after { top: auto; bottom: -9px; right: auto; left: 44px; transform: rotate(135deg); }
+  .kn-steps .kn-ic { width: 46px; height: 46px; padding: 11px; }
+  .kn-sn { position: static; min-width: 18px; }
+  .kn-fssai { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+  .kn-fa { justify-content: center; }
+  .kn-head h2 { font-size: 30px; }
+}
 
 /* ---------- checkout payment choice ---------- */
 .paych { border: 0; margin: 0 0 4px; padding: 0; display: grid; gap: 10px; }
@@ -4381,6 +4549,7 @@ Send enquiry on WhatsApp
 <a href="#top" data-click="cur.bulk" class="pdp-bulk">Buying in bulk? Ask for a wholesale price →</a>
 </div>
 </div>
+<div class="kn" id="pdp-know"></div>
 <div data-if="cur.hasSections"><div class="pdp-details"><h2>Good to know</h2><div class="pdp-cards"><div data-for="cur.sections" data-as="s"><template><div class="pdp-card"><h3 data-t="s.h"></h3><p data-t="s.b"></p></div></template></div></div></div></div>
 <div class="pdp-rel"><h2>You may also like</h2><div class="pc-grid"><div data-for="related" data-as="r"><template><article class="pc"><a class="pc-media" href="#top" data-click="r.view" data-aria="r.name"><div class="pc-track"><div data-if="r.sl.0.on"><div class="ph pc-sl" data-cls="ph pc-sl {r.sl.0.img}" data-bg="r.sl.0.bg"></div></div><div data-if="r.sl.1.on"><div class="ph pc-sl" data-cls="ph pc-sl {r.sl.1.img}" data-bg="r.sl.1.bg"></div></div><div data-if="r.sl.2.on"><div class="ph pc-sl" data-cls="ph pc-sl {r.sl.2.img}" data-bg="r.sl.2.bg"></div></div><div data-if="r.sl.3.on"><div class="ph pc-sl" data-cls="ph pc-sl {r.sl.3.img}" data-bg="r.sl.3.bg"></div></div><div data-if="r.sl.4.on"><div class="ph pc-sl" data-cls="ph pc-sl {r.sl.4.img}" data-bg="r.sl.4.bg"></div></div><div data-if="r.sl.5.on"><div class="ph pc-sl" data-cls="ph pc-sl {r.sl.5.img}" data-bg="r.sl.5.bg"></div></div><div data-if="r.sl.6.on"><div class="ph pc-sl" data-cls="ph pc-sl {r.sl.6.img}" data-bg="r.sl.6.bg"></div></div><div data-if="r.sl.7.on"><div class="ph pc-sl" data-cls="ph pc-sl {r.sl.7.img}" data-bg="r.sl.7.bg"></div></div><div data-if="r.noPhoto"><div class="ph ph-none pc-sl"></div></div></div><div data-if="r.multiImg"><span class="pc-arr pc-prev" role="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span><span class="pc-arr pc-next" role="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span><span class="pc-dots" aria-hidden="true"><span data-if="r.sl.0.on"><i class="pc-dot"></i></span><span data-if="r.sl.1.on"><i class="pc-dot"></i></span><span data-if="r.sl.2.on"><i class="pc-dot"></i></span><span data-if="r.sl.3.on"><i class="pc-dot"></i></span><span data-if="r.sl.4.on"><i class="pc-dot"></i></span><span data-if="r.sl.5.on"><i class="pc-dot"></i></span><span data-if="r.sl.6.on"><i class="pc-dot"></i></span><span data-if="r.sl.7.on"><i class="pc-dot"></i></span></span></div><div data-if="r.noPhoto"><span class="pc-soon">Photo coming soon</span></div><div data-if="r.inCart"><span class="pc-badge">In your cart</span></div></a><div class="pc-body"><div class="pc-cat" data-t="r.catLabel"></div><h3 class="pc-name"><a href="#top" data-click="r.view" data-t="r.name"></a></h3><p class="pc-desc" data-t="r.desc"></p><div class="pc-sizes" role="list" aria-label="Pack sizes and prices"><div data-if="r.vs.0.on"><span class="pc-size" role="listitem"><span data-t="r.vs.0.size"></span><strong data-t="r.vs.0.price"></strong></span></div><div data-if="r.vs.1.on"><span class="pc-size" role="listitem"><span data-t="r.vs.1.size"></span><strong data-t="r.vs.1.price"></strong></span></div><div data-if="r.vs.2.on"><span class="pc-size" role="listitem"><span data-t="r.vs.2.size"></span><strong data-t="r.vs.2.price"></strong></span></div><div data-if="r.vs.3.on"><span class="pc-size" role="listitem"><span data-t="r.vs.3.size"></span><strong data-t="r.vs.3.price"></strong></span></div></div><div data-if="r.priceLabel"><p class="pc-soonp" data-t="r.priceLabel"></p></div><div class="pc-acts"><a class="pc-btn" href="#top" data-click="r.view">View product</a></div></div></article></template></div></div></div>
 </section>
@@ -4516,7 +4685,7 @@ Send enquiry on WhatsApp
 <div class="ft-col"><h4>Talk to us</h4><p>WhatsApp<br><strong>455555554555</strong></p><p class="ft-muted">We reply within the day.</p></div>
 </div>
 <div class="ft-bot">
-<span>© 2026 Organiva. All rights reserved.</span><span class="ft-craft">Crafted by <strong>ZetaCraft</strong></span>
+<span>© 2026 Organiva. All rights reserved.</span><span class="ft-fssai">FSSAI Reg. No. 23626416000327</span><span class="ft-craft">Crafted by <strong>ZetaCraft</strong></span>
 <nav class="ft-legal" aria-label="Policies"><a href="#top" data-click="goLegal0">Privacy</a><a href="#top" data-click="goLegal1">Terms</a><a href="#top" data-click="goLegal2">Shipping</a><a href="#top" data-click="goLegal3">Returns and refunds</a><button data-click="replay">Replay intro</button></nav>
 </div>
 </div>
@@ -4550,7 +4719,12 @@ const INR = (n) => {
   try { const w = Math.round(n * 100) % 100 === 0; return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: w ? 0 : 2, maximumFractionDigits: 2 }).format(n); }
   catch (e) { return '₹' + Number(n).toFixed(2); }
 };
-const okImage = (s) => typeof s === 'string' && ((LIVE.on && s.length < 400 && s.indexOf(LIVE.url + '/storage/v1/object/public/product-images/') === 0 && !/["'()\s<>]/.test(s)) || /^\/_blob\/[A-Za-z0-9_-]{6,80}$/.test(s) || /^preset:ph-[a-z]+$/.test(s) || (s.length < 600000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s)));
+/* Organiva's own product info slides (benefits, how it's made, FSSAI), shown after the product's own photos */
+const INFO_IMG = /^images\/info\/[a-z0-9-]+-[1-3]\.jpg$/;
+const INFO_IDS = ["fresh-mushrooms", "dried-mushrooms", "mushroom-powder", "beetroot-powder", "carrot-powder", "moringa-powder", "amla-powder", "abc-powder", "idli-batter", "dosa-batter", "millet-mix", "breakfast-mix"];
+const isInfoImage = (s) => typeof s === 'string' && INFO_IMG.test(s);
+const infoImages = (id) => (INFO_IDS.indexOf(id) >= 0 ? [1, 2, 3].map((n) => 'images/info/' + id + '-' + n + '.jpg') : []);
+const okImage = (s) => typeof s === 'string' && (INFO_IMG.test(s) || (LIVE.on && s.length < 400 && s.indexOf(LIVE.url + '/storage/v1/object/public/product-images/') === 0 && !/["'()\s<>]/.test(s)) || /^\/_blob\/[A-Za-z0-9_-]{6,80}$/.test(s) || /^preset:ph-[a-z]+$/.test(s) || (s.length < 600000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s)));
 const imageView = (s) => (s.indexOf('preset:') === 0 ? { img: s.slice(7), bg: '' } : { img: 'ph-up', bg: 'url("' + s + '")' });
 const str = (v, max) => String(v == null ? '' : v).trim().slice(0, max || 400);
 
@@ -4580,7 +4754,8 @@ async function liveFetch(path, opts) {
   return data;
 }
 function normProduct(p) {
-  const images = (Array.isArray(p.images) ? p.images : []).filter(okImage).slice(0, 8);
+  const own = (Array.isArray(p.images) ? p.images : []).filter((x) => okImage(x) && !isInfoImage(x)).slice(0, 8);
+  const images = own.concat(infoImages(p.id)).slice(0, 8);
   const sections = (Array.isArray(p.sections) ? p.sections : []).slice(0, MAX_SECTIONS)
     .map((s) => ({ h: str(s && s.heading, 80), b: str(s && s.body, 2000) }))
     .filter((s) => s.b)
@@ -5045,7 +5220,7 @@ const LIVE_STORE = {
   async placeOrder() { await this.refreshMine(); },
   async afterOrder() { if (this.customer) this.customer.cart = {}; await this.refreshMine(); },
   async setOrderStatus(uid, orderId, status) { await liveRpc('admin_set_order_status', { p_order_number: orderId, p_status: status }); await this.refreshAdmin(); },
-  async saveProduct(id, body) { await liveRpc('admin_save_product', { p_id: id, p: body }); await this.loadCatalogue(); },
+  async saveProduct(id, body) { if (body && Array.isArray(body.images)) body.images = body.images.filter((x) => !isInfoImage(x)); await liveRpc('admin_save_product', { p_id: id, p: body }); await this.loadCatalogue(); },
   async deleteProduct(id) { await liveRpc('admin_delete_product', { p_id: id }); await this.loadCatalogue(); },
   async saveCategory(id, body) { await liveRpc('admin_save_category', { c_id: id, c: body }); await this.loadCatalogue(); },
   async deleteCategory(id) { await liveRpc('admin_delete_category', { c_id: id }); await this.loadCatalogue(); },
@@ -5816,6 +5991,211 @@ function galleryGo(i, smooth) {
   }, { passive: false });
   window.addEventListener('hashchange', () => { endZoom(); if (tz) { tz.slide.classList.remove('zoomed'); tz.slide.closest('.pdp-photo') && tz.slide.closest('.pdp-photo').classList.remove('tapzoom'); tz = null; } });
 })();
+
+/* ---------- "Know your product" slides on the product page: benefits, how to use, how it's made, why Organiva, FSSAI ----------
+   Wording sticks to well-known nutrition facts and everyday uses. FSSAI rules restrict disease and cure claims,
+   so nothing here promises to treat or prevent any condition. */
+const FSSAI_NO = '23626416000327';
+const FSSAI_VALID = '27 Nov 2027';
+const KICON = {
+  leaf: '<path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14z"/><path d="M5 19l7-7"/>',
+  eye: '<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/>',
+  spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
+  drop: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+  heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  fibre: '<path d="M4 18c4-2 6-6 8-12M10 20c3-3 5-7 6-14M16 20c1.5-3 3-6 4-10"/>',
+  bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  child: '<circle cx="12" cy="6" r="3"/><path d="M6 21v-5a6 6 0 0 1 12 0v5"/>',
+  palette: '<path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.3-1-1.6-1-2.8 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/>',
+  cup: '<path d="M5 8h11v6a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5z"/><path d="M16 10h2a2 2 0 0 1 0 4h-2M8 3v2M11 3v2"/>',
+  glass: '<path d="M6 3h12l-1.5 16a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2z"/><path d="M7 9h10"/>',
+  bowl: '<path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4"/>',
+  bread: '<path d="M4 11a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4c0 1-.7 1.6-1.5 1.8V19H5.5v-6.2C4.7 12.6 4 12 4 11z"/>',
+  pan: '<circle cx="10" cy="13" r="6"/><path d="M16 13h6"/>',
+  salad: '<path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M7 12c0-3 2-5 4-5M12 12c0-4 3-6 6-6"/>',
+  roti: '<circle cx="12" cy="12" r="8"/><circle cx="9" cy="10" r=".8"/><circle cx="14" cy="9" r=".8"/><circle cx="12" cy="14" r=".8"/>',
+  pick: '<path d="M12 21V11"/><path d="M12 11c0-4-3-6-7-6 0 4 3 6 7 6zM12 11c0-4 3-6 7-6 0 4-3 6-7 6z"/>',
+  wash: '<path d="M12 3s5 5.5 5 9a5 5 0 0 1-10 0c0-3.5 5-9 5-9z"/><path d="M4 20h16"/>',
+  knife: '<path d="M3 21l9-9M14 4l6 6-8 8-6-6z"/>',
+  dry: '<circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',
+  mill: '<path d="M4 20h16M6 20l2-9h8l2 9M9 11V7a3 3 0 0 1 6 0v4"/>',
+  sieve: '<path d="M3 8h18l-3 9H6z"/><path d="M8 11h.01M12 11h.01M16 11h.01M10 14h.01M14 14h.01"/>',
+  pack: '<path d="M6 7h12l1 14H5z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  check: '<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
+  box: '<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',
+  spoon: '<ellipse cx="12" cy="6.5" rx="3.5" ry="4"/><path d="M12 10.5V21"/>',
+  steam: '<path d="M4 14h16v2a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M9 10c0-1.5 1-1.5 1-3M14 10c0-1.5 1-1.5 1-3"/>',
+  water: '<path d="M7 3h10l-1 18H8z"/><path d="M7.5 9h9"/>'
+};
+const kI = (n) => '<svg class="kn-ic" viewBox="0 0 24 24" aria-hidden="true">' + (KICON[n] || KICON.leaf) + '</svg>';
+
+const POWDER_ADV = [['leaf', 'One ingredient', 'Nothing added: no colour, sugar, salt or preservatives.'], ['dry', 'Slow-dried', 'Dried gently so colour and flavour stay true.'], ['mill', 'Finely milled', 'A smooth powder that blends in without lumps.'], ['clock', 'Lasts in the pantry', 'No fridge needed. Keep sealed and use a dry spoon.']];
+const MIX_ADV = [['water', 'Just add water', 'No soaking, grinding or overnight fermenting.'], ['clock', 'Ready in minutes', 'A home-style breakfast on a busy morning.'], ['mill', 'Stone-ground', 'Ground slowly for the right texture every time.'], ['check', 'Simple ingredients', 'Only what you would use at home, nothing you cannot read.']];
+const KNOW = {
+  'carrot-powder': {
+    benefits: [['sun', 'Natural beta-carotene', 'Carrots are naturally rich in beta-carotene, which the body turns into vitamin A.'], ['eye', 'Vitamin A', 'A well-known source of vitamin A, which plays a role in normal vision.'], ['spark', 'Plant antioxidants', 'Carotenoids give carrots their colour and act as natural antioxidants.'], ['fibre', 'Natural fibre', 'Made from whole carrot, so it keeps the natural fibre.'], ['child', 'Kid-friendly', 'Naturally sweet, so it slips easily into children\'s food.'], ['leaf', 'Nothing added', 'Just carrot. No colour, sugar, salt or preservatives.']],
+    uses: [['glass', 'Smoothies and shakes', '1 to 2 teaspoons per glass.'], ['bowl', 'Soups and dal', 'Stir in while cooking for colour and sweetness.'], ['bread', 'Baking', 'Muffins, pancakes, cakes and carrot halwa.'], ['roti', 'Roti and paratha', 'Knead into the dough for a golden colour.'], ['child', 'Kids\' porridge and khichdi', 'For babies, ask your paediatrician first.']],
+    steps: [['pick', 'Select', 'Sweet, bright orange carrots'], ['wash', 'Wash and peel', 'Cleaned and peeled by hand'], ['knife', 'Slice', 'Cut thin for even drying'], ['dry', 'Slow-dry', 'Dried gently, without additives'], ['mill', 'Mill and sieve', 'Finely milled, then sifted'], ['pack', 'Pack', 'Sealed to keep out moisture']],
+    adv: POWDER_ADV, bowl: 'carrot'
+  },
+  'beetroot-powder': {
+    benefits: [['drop', 'Natural nitrates', 'Beetroot is naturally high in dietary nitrates.'], ['heart', 'Folate and minerals', 'Contains folate, potassium and other minerals found in beetroot.'], ['spark', 'Betalain antioxidants', 'Betalains give beetroot its deep red colour and act as antioxidants.'], ['palette', 'Natural food colour', 'Turns roti, pasta, cakes and dips a vivid pink, naturally.'], ['fibre', 'Natural fibre', 'Made from whole beetroot, so it keeps the natural fibre.'], ['leaf', 'Nothing added', 'Just beetroot. No colour, sugar, salt or preservatives.']],
+    uses: [['glass', 'Juices and smoothies', '1 to 2 teaspoons in a glass, or in lassi.'], ['roti', 'Pink roti and pasta', 'Knead into dough for a natural pink.'], ['salad', 'Dips and raita', 'Stir into hummus, raita or yoghurt dips.'], ['bread', 'Baking', 'Red velvet cakes, pancakes and cookies.'], ['cup', 'Beetroot latte', 'Whisk into warm milk with a little honey.']],
+    steps: [['pick', 'Select', 'Deep crimson beetroot'], ['wash', 'Wash and peel', 'Cleaned and peeled by hand'], ['knife', 'Slice', 'Cut thin for even drying'], ['dry', 'Slow-dry', 'Dried gently, without additives'], ['mill', 'Stone-fine milling', 'Milled very fine, then sifted'], ['pack', 'Pack', 'Sealed to keep out moisture']],
+    adv: POWDER_ADV, bowl: 'beet'
+  },
+  'moringa-powder': {
+    benefits: [['leaf', 'Leafy nutrition', 'Moringa leaves naturally contain vitamins A and C, calcium and iron.'], ['bolt', 'Plant protein', 'One of the few leaves with a notable amount of plant protein.'], ['spark', 'Antioxidants', 'Rich in natural plant polyphenols.'], ['sun', 'A traditional green', 'Valued for generations in Indian kitchens as drumstick leaves.'], ['palette', 'Vibrant green', 'Shade-dried to keep its colour.'], ['check', 'Nothing added', 'Just moringa leaves, finely milled.']],
+    uses: [['water', 'Warm water or tea', '½ to 1 teaspoon, whisked in.'], ['glass', 'Smoothies', 'Blend with banana, mango or spinach.'], ['bowl', 'Dal and sambar', 'Sprinkle in at the end of cooking.'], ['roti', 'Chapati and dosa', 'Add to dough or batter.'], ['salad', 'Soups and salads', 'A spoon over the top before serving.']],
+    steps: [['pick', 'Pick', 'Tender moringa leaves'], ['wash', 'Wash', 'Rinsed clean'], ['dry', 'Shade-dry', 'Dried away from direct sun to keep the green'], ['mill', 'Mill', 'Finely milled'], ['sieve', 'Sieve', 'Sifted for a smooth powder'], ['pack', 'Pack', 'Sealed away from light and moisture']],
+    adv: POWDER_ADV, bowl: 'moringa'
+  },
+  'amla-powder': {
+    benefits: [['sun', 'Vitamin C', 'Amla is one of the richest natural sources of vitamin C.'], ['spark', 'Antioxidants', 'Naturally rich in polyphenols.'], ['leaf', 'A classic of Ayurveda', 'Used in Indian homes for generations, including in triphala.'], ['heart', 'Hair and skin rituals', 'A traditional part of Indian hair and skin care.'], ['fibre', 'Natural fibre', 'Made from the whole deseeded fruit.'], ['check', 'Nothing added', 'Just amla. Bright, tangy and pure.']],
+    uses: [['water', 'Warm water and honey', '½ to 1 teaspoon in the morning.'], ['glass', 'Juices and buttermilk', 'Adds a fresh, tangy note.'], ['bowl', 'Chutneys and rasam', 'A sour kick in place of tamarind or lemon.'], ['salad', 'Dressings', 'Whisk into salad dressings.'], ['cup', 'Herbal tea', 'Stir a pinch into green or herbal tea.']],
+    steps: [['pick', 'Select', 'Ripe Indian gooseberries'], ['wash', 'Wash', 'Rinsed clean'], ['knife', 'Deseed', 'Seeds removed by hand'], ['dry', 'Dry', 'Dried gently, without additives'], ['mill', 'Mill and sieve', 'Finely milled, then sifted'], ['pack', 'Pack', 'Sealed to keep out moisture']],
+    adv: POWDER_ADV, bowl: 'amla'
+  },
+  'abc-powder': {
+    benefits: [['spark', 'Three in one', 'Apple, beetroot and carrot in a single spoon.'], ['sun', 'Vitamins and carotenoids', 'Beta-carotene from carrot, vitamin C from apple, folate from beetroot.'], ['drop', 'Natural nitrates', 'From the beetroot in the blend.'], ['fibre', 'Natural fibre', 'All three are dried whole, keeping their fibre.'], ['child', 'Naturally sweet', 'A taste children enjoy, with no added sugar.'], ['leaf', 'Nothing added', 'Only apple, beetroot and carrot.']],
+    uses: [['glass', 'A daily glass', '1 to 2 teaspoons in water, juice or milk.'], ['cup', 'Smoothies', 'Blend with yoghurt or banana.'], ['bowl', 'Oats and porridge', 'Stir in for colour and sweetness.'], ['bread', 'Pancakes and energy balls', 'Mix into batter or dates and nuts.'], ['child', 'Kids\' drinks', 'A colourful drink without added sugar.']],
+    steps: [['pick', 'Select', 'Apple, beetroot and carrot'], ['wash', 'Wash and cut', 'Cleaned and sliced thin'], ['dry', 'Slow-dry', 'Each dried gently, without additives'], ['mill', 'Mill', 'Finely milled'], ['spoon', 'Blend', 'Mixed together evenly'], ['pack', 'Pack', 'Sealed to keep out moisture']],
+    adv: [['leaf', 'Three ingredients only', 'Apple, beetroot and carrot. Nothing else.'], POWDER_ADV[1], POWDER_ADV[2], POWDER_ADV[3]], bowl: 'abc'
+  },
+  'fresh-mushrooms': {
+    benefits: [['bolt', 'Protein and B vitamins', 'Mushrooms contain plant protein and B vitamins such as riboflavin and niacin.'], ['heart', 'Minerals', 'A natural source of potassium and selenium.'], ['leaf', 'Light', 'Low in calories and fat.'], ['sun', 'Vitamin D', 'Mushrooms are one of the few non-animal foods that contain vitamin D.'], ['spark', 'Rich umami', 'Adds a deep, savoury taste to vegetarian dishes.'], ['check', 'Fresh', 'Hand-picked and packed the same day.']],
+    uses: [['pan', 'Sauté', 'With garlic, pepper and butter.'], ['bowl', 'Biryani and pulao', 'Add with the vegetables.'], ['bread', 'Pasta and pizza', 'Sliced, as a topping or in the sauce.'], ['steam', 'Mushroom masala', 'A quick, rich curry.'], ['cup', 'Soups', 'Cream of mushroom or clear soup.']],
+    steps: [['pick', 'Harvest', 'Picked at the right size'], ['check', 'Sort', 'Graded by hand'], ['knife', 'Trim', 'Stems trimmed and cleaned'], ['pack', 'Pack the same day', 'Packed so they can breathe'], ['box', 'Deliver', 'Sent out fresh']],
+    adv: [['check', 'Packed the same day', 'From harvest to pack in a day.'], ['pick', 'Hand-picked', 'Firm, white and evenly sized.'], ['box', 'Breathable pack', 'Paper packing, not sealed plastic, so they stay firm.'], ['leaf', '100% mushroom', 'Nothing added, nothing coated.']]
+  },
+  'dried-mushrooms': {
+    benefits: [['spark', 'Concentrated flavour', 'Drying deepens the savoury, earthy taste.'], ['bolt', 'Protein and B vitamins', 'Mushrooms contain plant protein and B vitamins.'], ['fibre', 'Dietary fibre', 'A natural source of fibre.'], ['leaf', 'Light', 'Low in fat.'], ['clock', 'Long shelf life', 'Keeps for months in the pantry.'], ['check', 'Nothing added', 'Just sliced, dried mushrooms.']],
+    uses: [['water', 'Soak and cook', '20 minutes in warm water, then cook as fresh.'], ['cup', 'Soups and broths', 'Use the soaking water too.'], ['steam', 'Gravies and curries', 'Adds body and depth.'], ['pan', 'Fried rice and noodles', 'Toss in after soaking.'], ['bowl', 'Pulao and risotto', 'Cook in with the rice.']],
+    steps: [['pick', 'Harvest', 'Fresh mushrooms'], ['knife', 'Slice', 'Cut evenly'], ['dry', 'Gently dry', 'Dried slowly for flavour'], ['check', 'Check', 'Sorted for quality'], ['pack', 'Pack', 'Sealed to keep them crisp']],
+    adv: [['leaf', '100% mushroom', 'Nothing added.'], ['clock', 'Pantry-ready', 'Months of shelf life, no fridge.'], ['spark', 'Deep flavour', 'A little goes a long way.'], ['water', 'Easy to use', 'Soak, then cook like fresh.']]
+  },
+  'mushroom-powder': {
+    benefits: [['spark', 'Savoury umami', 'Adds a rich, meaty depth to vegetarian food.'], ['bolt', 'Plant protein', 'Mushrooms contain plant protein.'], ['sun', 'B vitamins', 'A natural source of B vitamins.'], ['fibre', 'Dietary fibre', 'Made from whole dried mushrooms.'], ['leaf', 'Less salt needed', 'Its savoury taste lets you cut back on salt.'], ['check', 'Nothing added', 'Just dried mushrooms, ground.']],
+    uses: [['bowl', 'Soups and gravies', '1 to 2 teaspoons while cooking.'], ['roti', 'Atta and dough', 'Mix into roti, paratha or dosa batter.'], ['spoon', 'Rubs and seasonings', 'With salt, pepper and spices.'], ['pan', 'Eggs and stir-fries', 'Sprinkle over omelettes or vegetables.'], ['cup', 'Warm drinks', 'A pinch in savoury broths.']],
+    steps: [['pick', 'Select', 'Good dried mushrooms'], ['check', 'Check', 'Sorted for quality'], ['mill', 'Grind', 'Finely ground'], ['sieve', 'Sieve', 'Sifted for a smooth powder'], ['pack', 'Pack', 'Sealed to keep out moisture']],
+    adv: [['leaf', '100% mushroom', 'Nothing added.'], ['mill', 'Finely ground', 'Dissolves into sauces and batters.'], ['clock', 'Pantry-ready', 'No fridge needed.'], ['spoon', 'Easy to measure', '1 to 2 teaspoons is enough.']]
+  },
+  'idli-batter': {
+    benefits: [['clock', 'Breakfast in minutes', 'Rest 15 to 20 minutes, then steam.'], ['steam', 'Soft and fluffy', 'Stone-ground for light, spongy idlis.'], ['bolt', 'Rice and urad dal', 'The classic pairing of cereal and pulse.'], ['leaf', 'Steamed, not fried', 'A light breakfast with no oil needed.'], ['water', 'No grinding or soaking', 'Skip the overnight soak and the grinder.'], ['check', 'Simple ingredients', 'Rice, urad dal and salt.']],
+    uses: [['steam', 'Soft idlis', 'Steam 10 to 12 minutes.'], ['child', 'Mini idlis', 'For lunchboxes and kids.'], ['pan', 'Paniyaram', 'In a paniyaram pan with onions and chillies.'], ['bowl', 'With sambar', 'Serve with sambar and coconut chutney.']],
+    steps: [['pick', 'Select', 'Good rice and urad dal'], ['wash', 'Clean', 'Cleaned and sorted'], ['mill', 'Stone-grind', 'Ground slowly'], ['spoon', 'Blend', 'Mixed in the right ratio with salt'], ['pack', 'Pack', 'Sealed to stay fresh']],
+    adv: MIX_ADV
+  },
+  'dosa-batter': {
+    benefits: [['clock', 'Ready in minutes', 'Rest 15 minutes, then spread.'], ['spark', 'Thin and crisp', 'Fenugreek helps the golden, crisp finish.'], ['bolt', 'Rice and urad dal', 'The classic pairing of cereal and pulse.'], ['water', 'No grinding or soaking', 'Skip the overnight soak and the grinder.'], ['pan', 'Many dishes', 'Dosa, uttapam and set dosa from one pack.'], ['check', 'Simple ingredients', 'Rice, urad dal, fenugreek and salt.']],
+    uses: [['pan', 'Plain or masala dosa', 'Thin on a hot tawa.'], ['salad', 'Uttapam', 'Thicker, topped with onion, tomato and chilli.'], ['roti', 'Set dosa', 'Soft and spongy, in small rounds.'], ['bowl', 'With chutney', 'Serve with coconut chutney and sambar.']],
+    steps: [['pick', 'Select', 'Good rice, urad dal and fenugreek'], ['wash', 'Clean', 'Cleaned and sorted'], ['mill', 'Stone-grind', 'Ground slowly'], ['spoon', 'Blend', 'Mixed in the right ratio with salt'], ['pack', 'Pack', 'Sealed to stay fresh']],
+    adv: MIX_ADV
+  },
+  'millet-mix': {
+    benefits: [['clock', 'Ready in 5 minutes', 'Boil water, stir in, cover.'], ['spark', 'Pre-roasted rava', 'Roasted semolina for a fluffy, non-sticky upma.'], ['steam', 'Tempering included', 'The spices and tempering are already in the mix.'], ['salad', 'Easy to add veg', 'Toss in peas, carrots or beans.'], ['bolt', 'A filling breakfast', 'Warm and satisfying.'], ['check', 'Simple ingredients', 'Rava, spices, tempering and salt.']],
+    uses: [['bowl', 'Classic upma', '1 cup mix to about 2½ cups water.'], ['salad', 'Vegetable upma', 'Add vegetables to the boiling water.'], ['child', 'Lunchbox', 'Packs well for school or office.'], ['cup', 'With chutney', 'Serve with chutney or a squeeze of lemon.']],
+    steps: [['pick', 'Select', 'Good semolina'], ['dry', 'Roast', 'Dry-roasted for flavour'], ['spoon', 'Temper', 'Spices and tempering added'], ['check', 'Check', 'Checked for taste and texture'], ['pack', 'Pack', 'Sealed to stay fresh']],
+    adv: MIX_ADV
+  },
+  'breakfast-mix': {
+    benefits: [['clock', 'Ready in minutes', 'Rinse, then cook 3 to 4 minutes.'], ['leaf', 'Light', 'Flattened rice makes a light, easy breakfast.'], ['steam', 'Tempering included', 'The spices and tempering are already in the mix.'], ['salad', 'Easy to add extras', 'Peanuts, peas, onions or pomegranate.'], ['bolt', 'Gentle energy', 'A comforting start to the day.'], ['check', 'Simple ingredients', 'Poha, spices, tempering and salt.']],
+    uses: [['bowl', 'Classic poha', 'Finish with lemon and coriander.'], ['salad', 'Loaded poha', 'Add peanuts, peas and onion.'], ['child', 'Lunchbox', 'Light and easy for kids.'], ['cup', 'Evening snack', 'With a cup of chai.']],
+    steps: [['pick', 'Select', 'Good flattened rice'], ['check', 'Clean', 'Cleaned and sorted'], ['spoon', 'Temper', 'Spices and tempering added'], ['check', 'Check', 'Checked for taste and texture'], ['pack', 'Pack', 'Sealed to stay fresh']],
+    adv: MIX_ADV
+  }
+};
+// products added later from the dashboard get the slides that fit their category
+const KNOW_CAT = {
+  powders: { adv: POWDER_ADV, steps: [['pick', 'Select', 'Good produce'], ['wash', 'Wash and cut', 'Cleaned and sliced'], ['dry', 'Dry', 'Dried gently'], ['mill', 'Mill', 'Finely milled'], ['pack', 'Pack', 'Sealed to keep out moisture']] },
+  mushrooms: { adv: [['leaf', '100% mushroom', 'Nothing added.'], ['check', 'Checked', 'Sorted for quality.'], ['box', 'Packed with care', 'Packed to stay fresh.'], ['clock', 'Easy to use', 'Ready for everyday cooking.']] },
+  mixes: { adv: MIX_ADV }
+};
+
+(function () {
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const pts = (list, cls) => '<ul class="' + cls + '">' + list.map((b) => '<li>' + kI(b[0]) + '<div><strong>' + esc(b[1]) + '</strong><span>' + esc(b[2]) + '</span></div></li>').join('') + '</ul>';
+  function photo(p, n) {
+    const src = p.images && p.images[n] ? p.images[n] : (p.images && p.images[0]);
+    if (!src || typeof imageView !== 'function') return '<div class="kn-ph ph ph-none"></div>';
+    const v = imageView(src);
+    return '<div class="kn-ph ph ' + esc(v.img || '') + '"' + (v.bg ? ' style="background-image: ' + esc(v.bg) + '"' : '') + ' role="img" aria-label="' + esc(p.name) + '"></div>';
+  }
+  function slides(p) {
+    const k = KNOW[p.id] || {};
+    const c = KNOW_CAT[p.cat] || {};
+    const out = [];
+    if (k.benefits) out.push({ tab: 'Benefits', html: '<div class="kn-two"><div class="kn-vis">' + photo(p, 0) + '<span class="kn-badge">' + kI('leaf') + 'Pure and natural</span></div><div><p class="kn-kick">Why ' + esc(p.name) + '?</p><h3 class="kn-h">Good things, naturally</h3>' + pts(k.benefits, 'kn-grid') + '</div></div>' });
+    if (k.uses) out.push({ tab: 'How to use', html: '<p class="kn-kick">Easy every day</p><h3 class="kn-h">' + (p.cat === 'mixes' ? 'Ways to enjoy it' : 'One spoon, many uses') + '</h3>' + pts(k.uses, 'kn-uses') });
+    const steps = k.steps || c.steps;
+    if (steps) out.push({ tab: 'How it\'s made', html: '<p class="kn-kick">' + (p.cat === 'mushrooms' && p.id === 'fresh-mushrooms' ? 'From farm to your kitchen' : 'From farm to pack') + '</p><h3 class="kn-h">How it\'s made</h3><ol class="kn-steps">' + steps.map((s, i) => '<li><span class="kn-sn">' + (i + 1) + '</span>' + kI(s[0]) + '<div class="kn-st"><strong>' + esc(s[1]) + '</strong><span>' + esc(s[2]) + '</span></div></li>').join('') + '</ol>' });
+    const adv = k.adv || c.adv;
+    if (adv) {
+      const vis = k.bowl ? '<img class="kn-bowl" src="images/anim/nw-' + k.bowl + '-full.webp" alt="" loading="lazy">' : photo(p, 1);
+      out.push({ tab: 'Why Organiva', html: '<div class="kn-two kn-rev"><div><p class="kn-kick">The Organiva difference</p><h3 class="kn-h">Why choose ours</h3>' + pts(adv, 'kn-adv') + '</div><div class="kn-vis kn-vis2">' + vis + '</div></div>' });
+    }
+    out.push({ tab: 'FSSAI', html: '<div class="kn-fssai"><div class="kn-seal" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 5"/><circle cx="60" cy="60" r="46" fill="currentColor" opacity=".1"/><path d="M60 26l26 10v20c0 17-11 28-26 32-15-4-26-15-26-32V36z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M47 59l9 9 17-19" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'
+      + '<div><p class="kn-kick">Food safety</p><h3 class="kn-h">FSSAI registered</h3><p class="kn-fp">Organiva is registered with the Food Safety and Standards Authority of India under the FSS Act, 2006.</p>'
+      + '<div class="kn-no"><span>FSSAI Reg. No.</span><strong>' + FSSAI_NO + '</strong></div>'
+      + '<p class="kn-fs">Telangana · valid till ' + FSSAI_VALID + '</p>'
+      + '<div class="kn-fa"><button type="button" class="kn-copy" data-no="' + FSSAI_NO + '">Copy number</button><a class="kn-verify" href="https://foscos.fssai.gov.in/" target="_blank" rel="noopener">Verify on FoSCoS ↗</a></div></div></div>' });
+    return out;
+  }
+  function render(box, p) {
+    const s = slides(p);
+    box.dataset.kkey = p.id + '|' + p.name + '|' + (p.images || []).join(',');
+    box.innerHTML = '<div class="kn-head"><h2>Know your ' + esc(p.name) + '</h2><div class="kn-tabs" role="tablist" aria-label="About this product">'
+      + s.map((x, i) => '<button type="button" role="tab" class="kn-tab' + (i ? '' : ' on') + '" aria-selected="' + (i ? 'false' : 'true') + '" data-k="' + i + '">' + esc(x.tab) + '</button>').join('') + '</div></div>'
+      + '<div class="kn-wrap"><div class="kn-track" tabindex="0" aria-roledescription="carousel" aria-label="About ' + esc(p.name) + '">'
+      + s.map((x, i) => '<section class="kn-slide" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' of ' + s.length + ': ' + esc(x.tab) + '">' + x.html + '</section>').join('') + '</div>'
+      + '<button type="button" class="kn-arr kn-prev" aria-label="Previous" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="kn-arr kn-next" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>'
+      + '<div class="kn-dots" aria-hidden="true">' + s.map((x, i) => '<i class="' + (i ? '' : 'on') + '"></i>').join('') + '</div>';
+  }
+  const idx = (t) => (t.clientWidth ? Math.round(t.scrollLeft / t.clientWidth) : 0);
+  function sync(box) {
+    if (!box) return;
+    const t = box.querySelector('.kn-track'); if (!t) return;
+    const i = idx(t), n = t.children.length;
+    box.querySelectorAll('.kn-tab').forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+    box.querySelectorAll('.kn-dots i').forEach((d, k) => d.classList.toggle('on', k === i));
+    fit(t, i);
+    box.querySelector('.kn-prev').disabled = i <= 0; box.querySelector('.kn-next').disabled = i >= n - 1;
+    const on = box.querySelector('.kn-tab.on'); if (on && on.scrollIntoView && box.dataset.user) on.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+  }
+  // the track takes the height of the card on show, so a short card leaves no gap above the dots
+  function fit(t, i) { const s = t.children[i]; if (s) t.style.height = s.offsetHeight + 'px'; }
+  function open(t) { const i = idx(t); let h = 0; [i - 1, i, i + 1].forEach((k) => { const s = t.children[k]; if (s) h = Math.max(h, s.offsetHeight); }); if (h) t.style.height = h + 'px'; }
+  const go = (box, i) => { const t = box.querySelector('.kn-track'); box.dataset.user = '1'; const a = idx(t), lo = Math.min(a, i), hi = Math.max(a, i); let h = 0; for (let k = lo; k <= hi; k++) h = Math.max(h, t.children[k].offsetHeight); t.style.height = h + 'px'; t.scrollTo({ left: i * t.clientWidth, behavior: 'smooth' }); };
+  function update() {
+    const box = document.getElementById('pdp-know');
+    if (!box || typeof app === 'undefined' || !app.state || app.state.page !== 'product') return;
+    const p = (store.products ? store.products() : []).find((x) => x.id === app.state.pid) || (store.allProducts ? store.allProducts().find((x) => x.id === app.state.pid) : null);
+    if (!p) { if (box.innerHTML) { box.innerHTML = ''; box.dataset.kkey = ''; } return; }
+    const key = p.id + '|' + p.name + '|' + (p.images || []).join(',');
+    if (box.dataset.kkey !== key) { render(box, p); delete box.dataset.user; requestAnimationFrame(() => { const t = box.querySelector('.kn-track'); if (t) fit(t, 0); }); }
+  }
+  new MutationObserver(update).observe(document.documentElement, { childList: true, subtree: true });
+  window.addEventListener('hashchange', () => setTimeout(update, 30));
+  let tmr = 0;
+  document.addEventListener('scroll', (e) => { const t = e.target; if (t.classList && t.classList.contains('kn-track')) { if (!tmr) open(t); clearTimeout(tmr); tmr = setTimeout(() => { tmr = 0; sync(t.closest('#pdp-know')); }, 90); } }, true);
+  document.addEventListener('click', (e) => {
+    const box = e.target.closest && e.target.closest('#pdp-know'); if (!box) return;
+    const tab = e.target.closest('.kn-tab'); if (tab) { go(box, Number(tab.dataset.k)); return; }
+    const arr = e.target.closest('.kn-arr'); if (arr) { const t = box.querySelector('.kn-track'); go(box, Math.max(0, Math.min(t.children.length - 1, idx(t) + (arr.classList.contains('kn-next') ? 1 : -1)))); return; }
+    const cp = e.target.closest('.kn-copy');
+    if (cp) { const done = () => { cp.textContent = 'Copied'; setTimeout(() => { cp.textContent = 'Copy number'; }, 1600); }; if (navigator.clipboard) navigator.clipboard.writeText(cp.dataset.no).then(done, done); else done(); }
+  });
+  document.addEventListener('keydown', (e) => {
+    const t = e.target; if (!t.classList || !(t.classList.contains('kn-track') || t.classList.contains('kn-tab'))) return;
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const box = t.closest('#pdp-know'), tr = box.querySelector('.kn-track');
+    e.preventDefault(); go(box, Math.max(0, Math.min(tr.children.length - 1, idx(tr) + (e.key === 'ArrowRight' ? 1 : -1))));
+  });
+  window.addEventListener('resize', () => { const box = document.getElementById('pdp-know'); if (box) { const t = box.querySelector('.kn-track'); const on = box.querySelector('.kn-tab.on'); if (t && on) { t.scrollLeft = Number(on.dataset.k) * t.clientWidth; fit(t, Number(on.dataset.k)); } } });
+})();
 /* ---------- Category animations: powder grains that write each name and pour into its bowl ---------- */
 (function () {
   const kits = Array.prototype.slice.call(document.querySelectorAll('.kit'));
@@ -6327,7 +6707,7 @@ const dash = (function () {
   const emptyDraft = () => ({ id: null, name: '', category: (store.allCategories()[0] || {}).id || '', desc: '', variants: [{ size: '', price: '' }], available: true, images: [], sections: [0, 1, 2, 3].map(() => ({ heading: '', body: '' })), order: null });
   function draftFrom(p) {
     const d = emptyDraft();
-    Object.assign(d, { id: p.id, name: p.name, category: p.cat, desc: p.desc, variants: p.variants.map((v) => ({ size: v.size, price: v.price != null ? String(v.price) : '' })), available: p.available, images: p.images.slice(), order: p.order });
+    Object.assign(d, { id: p.id, name: p.name, category: p.cat, desc: p.desc, variants: p.variants.map((v) => ({ size: v.size, price: v.price != null ? String(v.price) : '' })), available: p.available, images: p.images.filter((x) => !isInfoImage(x)), order: p.order });
     const raw = (store.prods || []).find((x) => x.id === p.id);
     const secs = raw && Array.isArray(raw.sections) ? raw.sections : p.sections.map((s) => ({ heading: s.h, body: s.b }));
     d.sections = [0, 1, 2, 3].map((i) => ({ heading: str(secs[i] && secs[i].heading, 80), body: str(secs[i] && secs[i].body, 2000) }));
@@ -6605,7 +6985,7 @@ const dash = (function () {
     ui.busy = true; renderAdmin();
     try {
       if (!(store.cats && store.cats.length)) for (const c of SAMPLE_CATS) await store.saveCategory(c.id, { name: c.name, short: c.short, blurb: c.blurb, order: c.order });
-      if (store.usingSample()) for (const p of sampleProducts()) await store.saveProduct(p.id, { name: p.name, category: p.cat, desc: p.desc, variants: p.variants, available: true, images: p.images, sections: p.sections.map((s) => ({ heading: s.h, body: s.b })), order: p.order, updated: Date.now() });
+      if (store.usingSample()) for (const p of sampleProducts()) await store.saveProduct(p.id, { name: p.name, category: p.cat, desc: p.desc, variants: p.variants, available: true, images: p.images.filter((x) => !isInfoImage(x)), sections: p.sections.map((s) => ({ heading: s.h, body: s.b })), order: p.order, updated: Date.now() });
       toast('Samples saved. You can now edit them.');
     } catch (e) { toast('Could not save the samples.', 'err'); }
     ui.busy = false; renderAdmin();
